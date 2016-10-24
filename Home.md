@@ -1,5 +1,42 @@
 Welcome to the libslw wiki!
 
+This is the home of `libslw`, a library dedicated to make easier the lives of programmers working with Lua. Features include working 2-way communication, no heap-allocated resources, and a (for the moment very brittle) state sharing mechanism.
+
+Now, to the warnings: This library isn't intended to let you skip learning the (to the beginner) sometimes un-intuitive API. In fact, it might make it harder for you! If you don't know how the API works, or if you need a reminder, [this is probably the number one resource](http://pgl.yoyo.org/luai/i/_) you should look at (it's even better than the official manual, IMHO)!
+
+Most of this library has been some-what tested in battle. There are bugs, and you probably shouldn't invest your life in it.
+
+Lastly, here's a few examples:
+
+1. Exchange information back and forth
+
+<!-- language:C++ -->
+    #include <iostream>
+    #include "slw/state.h"
+    #include "slw/field.h"
+    #include "slw/call.h"
+    #include "slw/types.h"
+    #include "slw/utility.h"
+
+    int main() 
+    {
+        slw::State state;
+        slw::Field field(state);
+
+        auto name = field.field<slw::string_t>("name");
+        auto age = field.field<slw::number_t>("age");
+        auto feet = field.field<int>("age", 2);
+
+        name = "Marcus Skarpsvärd";
+        age = 25;
+
+        state.dostring("print(name)");
+        state.dostring("print(age)");
+        state.dostring("age = 26");
+
+        std::cout << std::to_string(age) << std::cout;
+    }
+
 Planned pages:
 
 * General usage
