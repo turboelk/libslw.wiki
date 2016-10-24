@@ -2,20 +2,20 @@ Welcome to the libslw wiki!
 
 Planned pages:
 
-    * General usage
-        - [The State][0]
-        - [Manipulating stack values][1]
-        - [Accessing Lua-fields, from C++][2]
-        - [Registering fields, functions][3]
-        - [Accessing C++-fields, from Lua][4]
-        - [Calling Lua-defined functions][5]
-        - [Calling C++-registered functions][6]
-    * [Building][7]
-    * [Linking][8]
-    * [Development][9]
-        - [Goals of this project][10]
-        - [Code layout][11]
-    * [Bugs, support][12]
+* General usage
+    - [The State][0]
+    - [Manipulating stack values][1]
+    - [Accessing Lua-fields, from C++][2]
+    - [Registering fields, functions][3]
+    - [Accessing C++-fields, from Lua][4]
+    - [Calling Lua-defined functions][5]
+    - [Calling C++-registered functions][6]
+* [Building][7]
+* [Linking][8]
+* [Development][9]
+    - [Goals of this project][10]
+    - [Code layout][11]
+* [Bugs, support][12]
 
 [0]: https://github.com/Defavlt/libslw/wiki/The-State
 [1]: https://github.com/Defavlt/libslw/wiki/Manipulating-stack-values
