@@ -12,10 +12,10 @@ Planned pages:
     - [Calling C++-registered functions][6]
 * [Building][7]
 * [Linking][8]
-* [Development][9]
-    - [Goals of this project][10]
-    - [Code layout][11]
-* [Bugs, support][12]
+* Development
+    - [Goals of this project][9]
+    - [Code layout][10]
+* [Bugs, support][11]
 
 [0]: https://github.com/Defavlt/libslw/wiki/The-State
 [1]: https://github.com/Defavlt/libslw/wiki/Manipulating-stack-values
