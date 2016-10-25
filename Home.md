@@ -4,7 +4,7 @@ This is the home of `libslw`, a library dedicated to make easier the lives of pr
 
 Now, to the warnings: This library isn't intended to let you skip learning the (to the beginner) sometimes un-intuitive API. In fact, it might make it harder for you! If you don't know how the API works, or if you need a reminder, [this is probably the number one resource](http://pgl.yoyo.org/luai/i/_) you should look at (it's even better than the official manual, IMHO)!
 
-Most of this library has been some-what tested in battle. There are bugs, and you probably shouldn't invest your life in it.
+Most of this library has been some-what tested in battle, using Lua v 5.1. There are bugs, and you probably shouldn't invest your life in it.
 
 Lastly, here's a few examples:
 
