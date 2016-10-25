@@ -49,11 +49,11 @@ int prints(slw::State &state, void *user)
     if (!state.top())
         return 0;
 
-    slw::string_t param("");
-    state.pop(param, true);
-
     std::cout << (const char *)user << std::endl;
-    std::cout << param << std::endl;
+
+    slw::Call print(state, "print");
+    print.set_param(state.top());
+    print.call(0);
     return 0;
 }
 
