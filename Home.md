@@ -10,32 +10,63 @@ Lastly, here's a few examples:
 
 1. Exchange information back and forth
 
-<!-- language:C++ -->
-    #include <iostream>
-    #include "slw/state.h"
-    #include "slw/field.h"
-    #include "slw/call.h"
-    #include "slw/types.h"
-    #include "slw/utility.h"
+```C++
+#include <iostream>
+#include "slw/state.h"
+#include "slw/field.h"
+#include "slw/types.h"
 
-    int main() 
-    {
-        slw::State state;
-        slw::Field field(state);
+int main() 
+{
+    slw::State state;
+    slw::Field field(state);
 
-        auto name = field.field<slw::string_t>("name");
-        auto age = field.field<slw::number_t>("age");
-        auto feet = field.field<int>("age", 2);
+    auto name = field.field<slw::string_t>("name");
+    auto age = field.field<slw::number_t>("age");
+    auto feet = field.field<int>("age", 2);
 
-        name = "Marcus Skarpsvärd";
-        age = 25;
+    name = "Marcus Skarpsvärd";
+    age = 25;
 
-        state.dostring("print(name)");
-        state.dostring("print(age)");
-        state.dostring("age = 26");
+    state.dostring("print(name)");
+    state.dostring("print(age)");
+    state.dostring("age = 26");
 
-        std::cout << std::to_string(age) << std::cout;
-    }
+    std::cout << std::to_string(age) << std::cout;
+    return 0;
+}
+```
+
+2. Register native callbacks (and using non-native functions)
+
+```C++
+#include <iostream>
+#include "slw/state.h"
+#include "slw/call.h"
+
+int prints(slw::State &state, void *)
+{
+    if (!state.top())
+        return 0;
+
+    slw::string_t param("");
+    state.pop(param, true);
+
+    std::cout << param << std::endl;
+    return 0;
+}
+
+int main() 
+{
+    slw::State state;
+    slw::Call c_prints(state, "prints", prints);
+    slw::Call l_prints(state, "prints");
+
+    l_prints.param(slw::string_t("Hello, world. From Lua!"));
+    l_prints.call(0);
+    return 0;
+}
+```
 
 Planned pages:
 
