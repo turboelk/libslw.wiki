@@ -44,7 +44,7 @@ int main()
 #include "slw/state.h"
 #include "slw/call.h"
 
-int prints(slw::State &state, void *)
+int prints(slw::State &state, void *user)
 {
     if (!state.top())
         return 0;
@@ -52,14 +52,17 @@ int prints(slw::State &state, void *)
     slw::string_t param("");
     state.pop(param, true);
 
+    std::cout << (const char *)user << std::endl;
     std::cout << param << std::endl;
     return 0;
 }
 
 int main() 
 {
+    const char *register_time_user_data = "Also, register-time user data!";
+
     slw::State state;
-    slw::Call c_prints(state, "prints", prints);
+    slw::Call c_prints(state, "prints", prints, register_time_user_data);
     slw::Call l_prints(state, "prints");
 
     l_prints.param(slw::string_t("Hello, world. From Lua!"));
