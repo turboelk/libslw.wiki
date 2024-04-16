@@ -32,4 +32,4 @@ _Nothing in this guide is meant to be a guide on how to use the Lua C API. If yo
 
 
 ***
-* _All numbers have a certain unvertainty to them, as Lua internally represents all numbers as doubles; converting "0", for instance, to an unsigned integer - how would you know if it's valid unless you (the compiler, at compile-time) know the_ intension _of who wrote the scripts? The conversion is for your convenience only - if it quacks like a duck, and walks like a duck, it might as well be one._
+* _All numbers have a certain unvertainty to them, as Lua internally represents all numbers as doubles ([actually it's more complex than that](https://www.lua.org/manual/5.3/manual.html#3.4.3), but for convenience sake...); converting "0", for instance, to an unsigned integer - how would you know if it's valid unless you (the compiler, at compile-time) know the_ intension _of who wrote the scripts? The conversion is for your convenience only - if it quacks like a duck, and walks like a duck, it might as well be one._
