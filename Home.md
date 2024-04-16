@@ -1,72 +1,87 @@
-Welcome to the libslw wiki!
+# Welcome!
 
-This is the home of `libslw`, a library dedicated to make easier the lives of programmers working with Lua. Features include working 2-way communication, no heap-allocated resources, and a (for the moment very brittle) state sharing mechanism.
+This is the home of `libslw`, a library dedicated to make easier the lives of (C++-)programmers working with Lua. Features include no heap-allocated resources, and working 2-way communication.
 
-Now, to the warnings: This library isn't intended to let you skip learning the (to the beginner) sometimes un-intuitive API. In fact, it might make it harder for you! If you don't know how the API works, or if you need a reminder, [this is probably the number one resource](http://pgl.yoyo.org/luai/i/_) you should look at (it's even better than the official manual, IMHO)!
+This library isn't intended to let you skip learning the (to the beginner) sometimes un-intuitive API. 
+In fact, it might make it harder for you! If you don't know how the API works, or if you need a reminder, [there's an official manual](https://www.lua.org/manual/5.3/).
 
-Most of this library has been some-what tested in battle, using Lua v 5.1. There are bugs, and you probably shouldn't invest your life in it.
+_Most of this library has been some-what tested in battle, using Lua v 5.1. There are bugs, and you probably shouldn't invest your life in it._
 
-Lastly, here's a few examples:
+## Examples:
 
-1. Exchange information back and forth
+### 1. Exchange information back and forth
 
 ```C++
 #include <iostream>
-#include "slw/state.h"
-#include "slw/field.h"
-#include "slw/types.h"
+#include "lua.hpp"
+#include "slw/types.hpp"
+#include "slw/state.hpp"
+#include "slw/functional.hpp"
 
 int main() 
 {
-    slw::State state;
-    slw::Field field(state);
+    slw::shared_state state = make_state();
 
-    auto name = field.field<slw::string_t>("name");
-    auto age = field.field<slw::number_t>("age");
-    auto feet = field.field<int>("age", 2);
+    const char *script =
+        "person = {}\n"
+        "person.name = 'Bob'\n"
+        "person.has = {}\n"
+        "person.has.towels = 42\n"
+        "person.has.pets = {}"
+        "person.is = {}\n"
+        "person.is.safe = (person.has.towels == 42)\n";
 
-    name = "Marcus Skarpsvärd";
-    age = 25;
+        slw::reference person { state, "person" };
+        slw::reference person_name { state, person, "name" };
+        slw::reference person_safe { state, person, "is.safe" };
 
-    state.dostring("print(name)");
-    state.dostring("print(age)");
-    state.dostring("age = 26");
+        auto name = slw::as<slw::string_t>(person_name);
+        auto safe = slw::as<slw::bool_t>(person_safe);
 
-    std::cout << std::to_string(age) << std::cout;
-    return 0;
+        std::cout 
+            << std::to_string(name) << ": Safe? " 
+            << std::to_string(safe) 
+            << std::cout;
+
+        std::cout 
+            << std::to_string(slw::as<slw::string_t>(person["name"]) == slw::as<slw_string_t>(person_name))
+            << std::cout;
+
+        return 0;
 }
 ```
 
-2. Register native callbacks (and using non-native functions)
+### 2. Register native callbacks
 
 ```C++
 #include <iostream>
 #include "slw/state.h"
 #include "slw/call.h"
 
-int prints(slw::State &state, void *user)
+slw::string_t print_name(const slw::string_t &name)
 {
-    if (!state.top())
-        return 0;
-
-    std::cout << (const char *)user << std::endl;
-
-    slw::Call print(state, "print");
-    print.set_param(state.top());
-    print.call(0);
-    return 0;
+    std::cout << "print_name(\"" << name << "\")" << std::cout;
+    return "Success!";
 }
 
 int main() 
 {
-    const char *register_time_user_data = "Also, register-time user data!";
+    // No need to typedef unless you want to. You can use the type directly, as is.
+    typedef slw::callable_t<slw::string_t, slw::string_t> print_name_t;
+    print_name_t print_name_f { 
+        state, 
+        print_name 
+    };
 
-    slw::State state;
-    slw::Call c_prints(state, "prints", prints, register_time_user_data);
-    slw::Call l_prints(state, "prints");
-
-    l_prints.param(slw::string_t("Hello, world. From Lua!"));
-    l_prints.call(0);
+    slw::run(state, "fns = {}");
+    slw::reference fns { state, "fns" };
+    // Make the function available to the Lua state
+    fns["print_name"] = print_name_f;
+    
+    slw::run(state, "success = print_name('Bob')");
+    slw::reference success { state, "success" };
+    // "Success!"
+    std::cout << slw::as<slw::string_t>(success) << std::endl;
     return 0;
 }
 ```
